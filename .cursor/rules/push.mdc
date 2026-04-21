@@ -1,0 +1,36 @@
+---
+description: Push and branching rules for the monorepo
+alwaysApply: true
+---
+
+# Push Rules
+
+Only push when **explicitly requested** by the user.
+
+## Branching
+
+- `main` is **protected**. Never commit or push directly to `main`.
+- Work on feature branches named:
+  - `feat/<scope>-<short-desc>`
+  - `fix/<scope>-<short-desc>`
+  - `docs/<scope>-<short-desc>`
+- Keep branches **short-lived** and rebased on top of `main` before pushing.
+
+## Before Pushing
+
+- Run local checks and ensure they pass:
+  - Backend: `go vet ./...`, `go test ./...`, `gofmt -l`.
+  - Frontend: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+- Confirm no secrets, `.env`, or build artifacts are staged.
+- Confirm the commit history is clean (squash WIP commits when appropriate).
+
+## Push Commands
+
+- First push of a branch: `git push -u origin HEAD`.
+- **Never** `git push --force` to `main`. For feature branches prefer `--force-with-lease` only if the user asked to rewrite history.
+- Do **not** push tags unless requested.
+
+## After Pushing
+
+- If a PR is requested, open it with a summary linking to `CHALLENGE.md` requirements and a short test plan.
+- Do not merge automatically — wait for explicit instruction.

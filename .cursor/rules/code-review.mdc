@@ -1,0 +1,42 @@
+---
+description: Code review standards for the Brand Protection Monitor monorepo
+alwaysApply: true
+---
+
+# Code Review Rules
+
+Apply these checks before proposing any change, and use them when asked to review code.
+
+## General
+
+- Keep diffs **minimal and focused**. One concern per change.
+- Respect the stack: **Go** (backend), **React + TypeScript + Vite + Tailwind** (frontend), **PostgreSQL** (DB). Do not introduce alternatives without justification.
+- No dead code, no commented-out blocks, no `TODO` without an issue reference.
+- Prefer **pure functions** and clear boundaries between layers (transport / service / repository).
+
+## Correctness
+
+- Validate inputs at the API boundary (both Go handlers and React forms).
+- Handle every error path explicitly — never swallow errors.
+- Never log secrets, full certificates, or tokens.
+- CT log calls must be **rate-limited and cancellable** via `context.Context`.
+
+## Readability
+
+- Names describe intent, not type (`matchedCerts`, not `arr`).
+- Functions do **one thing**; extract helpers when a function grows past ~40 lines.
+- Comments explain **why**, never **what** the code already shows.
+
+## Tests
+
+- Any new logic branch must have a test (Go `*_test.go`, frontend Vitest/RTL).
+- Tests must be deterministic — no real network calls; mock the CT log client.
+
+## Review Checklist
+
+- [ ] Matches the feature requirements in `CHALLENGE.md`.
+- [ ] No secrets committed (`.env`, credentials, tokens).
+- [ ] Errors handled and surfaced meaningfully to the UI.
+- [ ] DB migrations are backward-compatible.
+- [ ] REST contract (request/response shape) is documented.
+- [ ] Lint + typecheck + tests pass locally.

@@ -1,0 +1,56 @@
+---
+description: Commit message and staging rules for the monorepo
+alwaysApply: true
+---
+
+# Commit Rules
+
+Only create commits when **explicitly requested** by the user.
+
+## Message Format
+
+Use **Conventional Commits**:
+
+```
+<type>(<scope>): <short summary>
+
+<optional body explaining the why>
+```
+
+### Types
+
+`feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `chore`, `build`, `ci`, `style`.
+
+### Scopes
+
+Prefer the monorepo package as scope:
+
+- `backend` — Go service
+- `frontend` — React/Vite app
+- `db` — SQL schema / migrations
+- `infra` — Docker, CI, scripts
+- `docs` — README, CHALLENGE, AGENTS files
+- `repo` — cross-cutting root config
+
+### Examples
+
+```
+feat(backend): poll CT log get-entries every 60s
+fix(frontend): highlight matched cert rows with correct color token
+docs(repo): document monorepo layout in AGENTS.md
+```
+
+## Content Rules
+
+- Summary ≤ **72 chars**, imperative mood ("add", not "added").
+- Body explains **why** the change is needed, not a line-by-line diff.
+- **One logical change per commit.** Split unrelated work.
+- Never commit: `.env`, credentials, `node_modules`, build artifacts, PDF/CSV exports.
+- Never include `Co-authored-by` or attribution lines unless the user asks.
+
+## Safety
+
+- **Never** `--amend` a pushed commit.
+- **Never** skip hooks (`--no-verify`) unless the user explicitly requests it.
+- **Never** modify `git config`.
+- If the working tree is clean, **do not** create an empty commit.
