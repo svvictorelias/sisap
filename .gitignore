@@ -1,0 +1,27 @@
+# Env files
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+.pnpm-store/
+*.log
+*.tsbuildinfo
+
+# Go
+backend/bin/
+backend/tmp/
+backend/.air.toml.local
+*.test
+*.out
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
