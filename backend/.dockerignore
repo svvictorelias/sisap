@@ -1,0 +1,9 @@
+tmp/
+bin/
+*.out
+*.test
+.env
+.env.*
+!.env.example
+README.md
+AGENTS.md
